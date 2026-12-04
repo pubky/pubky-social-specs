@@ -50,6 +50,10 @@ jobs:
       - name: Run clippy with the default features
         run: cargo clippy --all-targets -- -D warnings
 
+      # What a dependent with `default-features = false` builds (no pubky crate)
+      - name: Check without the default features
+        run: cargo check --no-default-features --all-targets
+
   package:
     runs-on: ubuntu-latest
 
