@@ -255,6 +255,7 @@ dependencies = [
  "cipher 0.5.1",
  "cpufeatures 0.3.0",
  "rand_core 0.10.1",
+ "zeroize",
 ]
 
 [[package]]
@@ -267,6 +268,7 @@ dependencies = [
  "chacha20",
  "cipher 0.5.1",
  "poly1305 0.9.1",
+ "zeroize",
 ]
 
 [[package]]
@@ -928,12 +930,13 @@ dependencies = [
 
 [[package]]
 name = "hpke"
-version = "0.14.1"
+version = "0.15.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a5324110b02044183df000f0bd7d2d7e61f1000631508627e77f63983b6fdffb"
+checksum = "34d620bb85b79e01a3447fa82ac496a7b8e1c4e63d961c18593f0a80f2f4741b"
 dependencies = [
  "aead 0.6.1",
  "chacha20poly1305",
+ "curve25519-dalek",
  "getrandom 0.4.2",
  "hkdf",
  "hybrid-array",
@@ -1442,21 +1445,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ntimestamp"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c50f94c405726d3e0095e89e72f75ce7f6587b94a8bd8dc8054b73f65c0fd68c"
-dependencies = [
- "base32",
- "document-features",
- "getrandom 0.2.17",
- "httpdate",
- "js-sys",
- "once_cell",
- "serde",
-]
-
-[[package]]
 name = "nu-ansi-term"
 version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1627,9 +1615,9 @@ checksum = "8b870d8c151b6f2fb93e84a13146138f05d02ed11c7e7c54f8826aaaf7c9f184"
 
 [[package]]
 name = "pkarr"
-version = "8.1.0"
+version = "9.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0fa6e085dac5eb00b309bfafd0fa0db088a7d3aaad4b5de75db4732e7c7f7595"
+checksum = "c5e60e8b1fb1417698295416b1b1b1bd457b425deab835d6871422012ab3a50b"
 dependencies = [
  "async-compat",
  "base32",
@@ -1644,10 +1632,11 @@ dependencies = [
  "genawaiter",
  "getrandom 0.4.2",
  "heed",
+ "httpdate",
+ "js-sys",
  "log",
- "lru 0.18.5",
+ "lru 0.19.1",
  "mainline",
- "ntimestamp",
  "page_size",
  "reqwest",
  "rustls",
@@ -1754,9 +1743,9 @@ checksum = "33cb294fe86a74cbcf50d4445b37da762029549ebeea341421c7c70370f86cac"
 
 [[package]]
 name = "pubky"
-version = "0.18.0"
+version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2819510cf61acee641ac6df8cbf82331fe3458a3c67cc55e769fda9c55b5688c"
+checksum = "32cc5bddb323b8adffd9ee6750a3f48bd783912aa7851a84c65ca9c3fbcf9ab7"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -1788,9 +1777,9 @@ dependencies = [
 
 [[package]]
 name = "pubky-common"
-version = "0.18.0"
+version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "412b393b971615cc0a6fca916882ad20283093db52832fd92b69f008611288da"
+checksum = "c3b7147bb273012a2bc0d896348e974279c7573a81f0e5567df3d1f7e580c0c7"
 dependencies = [
  "argon2",
  "base64 0.23.1",
