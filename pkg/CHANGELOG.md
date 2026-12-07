@@ -29,7 +29,12 @@ again.
   `pubky-app-specs`, and the parts of the data model the README leaves out.
 - The crate's Cargo features changed, which this package does not see: `surface` is now
   `__surface` and `replay` is now `__replay`, both internal to the repository's tooling, and
-  `utoipa` is no longer a feature. `openapi` is unchanged and is the one to use.
+  `utoipa` is no longer a feature. `openapi` is unchanged and is the one to use. The new `sdk`
+  feature, on by default, holds the `pubky` client crate: a reader that only parses and validates
+  objects can build with `--no-default-features` and leave that crate out.
+- The crate depends on `pubky` 0.19 (0.10 in 1.0.0-rc.2) and needs Rust 1.91 (1.89 before).
+  `PubkyId::to_public_key` and the `From` conversions take and return `pubky` 0.19 types. The SDK
+  session this package declares fits `@synonymdev/pubky` 0.11 to 0.19.
 
 ### Stored bytes
 
