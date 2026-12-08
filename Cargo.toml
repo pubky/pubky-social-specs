@@ -61,7 +61,7 @@ serde_json = { version = "1.0.145", features = ["float_roundtrip"] }
 url = "2.5.8"
 mime = "0.3"
 base32 = "0.5.1"
-base64 = "0.22.1"
+base64 = "0.23.1"
 blake3 = "1.8.6"
 utoipa = { version = "5.5.0", optional = true }
 # Derives the replay's replica keys. The pubky crate has them too, but not on wasm32.
