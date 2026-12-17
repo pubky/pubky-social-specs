@@ -1743,13 +1743,12 @@ checksum = "33cb294fe86a74cbcf50d4445b37da762029549ebeea341421c7c70370f86cac"
 
 [[package]]
 name = "pubky"
-version = "0.19.0"
+version = "0.20.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "32cc5bddb323b8adffd9ee6750a3f48bd783912aa7851a84c65ca9c3fbcf9ab7"
+checksum = "c6dcfb6be70957f964c213a9ae63104a1bf6361c2734b88cd5ff168a9ccdeb73"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
- "cookie",
  "flume",
  "futures-lite",
  "futures-util",
@@ -1777,9 +1776,9 @@ dependencies = [
 
 [[package]]
 name = "pubky-common"
-version = "0.19.0"
+version = "0.20.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c3b7147bb273012a2bc0d896348e974279c7573a81f0e5567df3d1f7e580c0c7"
+checksum = "267dd78f9720de70b39d70c9953020536a27bba3cbe030c2eb250bc2bb38209c"
 dependencies = [
  "argon2",
  "base64 0.23.1",
