@@ -69,7 +69,7 @@ cargo add pubky-social-specs --features openapi
 | Rust type             | Stored at                                         | Purpose                                         |
 | --------------------- | ------------------------------------------------- | ----------------------------------------------- |
 | `PubkySocialUser`     | `/pub/social/v1/profile.json`                     | User profile                                    |
-| `PubkySocialPost`     | `/{pub\|priv}/social/v1/posts/{postId}/{editId}.json` | Notes, replies, articles and collections    |
+| `PubkySocialPost`     | `/{pub\|priv}/social/v1/posts/{postId}/{editId}.json` | Notes, replies, articles, collections, and the 1.1 kinds: events, rsvps, availabilities and ratings |
 | `PubkySocialFile`     | `/{pub\|priv}/social/v1/files/{hash}.{ext}`       | Media bytes, content addressed                  |
 | `PubkySocialTag`      | `/pub/social/v1/tags/{tagId}.json`                | Tags applied to URIs                            |
 | `PubkySocialBookmark` | `/priv/social/v1/bookmarks/{filename}.json`       | Private bookmarks, target in the filename       |
@@ -79,9 +79,13 @@ cargo add pubky-social-specs --features openapi
 
 A post is a directory of versions: each edit writes a new `{editId}.json` (or `{editId}-{label}.json`), and a reference to the post names the directory, so it survives every edit. Posts and media live under either root, so a draft stays private until it is published. Compared with 0.x, the File object and its blob are one content-addressed file, and settings and last-read markers are no longer part of this library.
 
-`PubkySocialPost` is `PostEnvelope<PubkySocialPostKind>`. The envelope holds what every post shares (parent, embed, attachments, lock, the preserved unknown members, the id mint and the versioned layout), and the `PostKind` parameter holds one namespace's kinds and their content rules. An app that needs its own kinds instantiates the same envelope under its own namespace and never touches the social kind set.
+`PubkySocialPost` is `PostEnvelope<PubkySocialPostKind>`. The envelope holds what every post shares (parent, embed, attachments, lock, the preserved unknown members, the id mint and the versioned layout), and the `PostKind` parameter holds one namespace's kinds and their content rules. The 1.1 kinds (`event`, `rsvp`, `availability`, `rating`) are four more envelopes on the same post, the ones other apps must read: `PubkySocialPost::new_event` and its siblings build them, `jscalendar` holds the date-time, duration, time zone and recurrence rules they share, and `places` the two place conventions (a canonical OpenStreetMap object URL, one `geo:` spelling) their place positions enforce. An app that needs its own kinds instantiates the same envelope under its own namespace and never touches the social kind set: that is a sub-spec (below).
 
 Every `Validatable` rejection starts with `Validation Error: `, and the npm package throws the same message for the same input.
+
+## Sub-specs
+
+An app's own kinds live in its sub-spec, in the app's own repository: the same `PostEnvelope<K>` under `/{pub,priv}/<namespace>/v1/posts/{id}/{editId}.json`, with the app's `PostKind` enum, built from the `subspec` module of this crate. The public namespaces are `music`, `maps`, `events` and `marketplace`. [`docs/SUBSPECS.md`](docs/SUBSPECS.md) holds the conventions and the shared primitives a sub-spec never copies.
 
 ## Reading 0.x data
 
@@ -100,7 +104,7 @@ assert_eq!(
 
 ## Specification
 
-See the [data model specification](https://github.com/pubky/pubky-social-specs/blob/v1/SPEC.md) for the URI layout, examples, and validation rules.
+See the [data model specification](https://github.com/pubky/pubky-social-specs/blob/v1/SPEC.md) for the 1.0 URI layout, examples, and validation rules. The 1.1 kinds (events, availability, ratings and places) are specified in [`docs/SPEC_V1.1.md`](docs/SPEC_V1.1.md), and the rules every sub-spec follows in [`docs/SUBSPECS.md`](docs/SUBSPECS.md).
 
 ## Contributing
 

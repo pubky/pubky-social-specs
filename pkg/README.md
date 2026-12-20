@@ -72,7 +72,34 @@ for (const { path, body } of writes) await session.storage.putBytes(path, body);
 console.log(writes.map((w) => w.path));
 ```
 
-`buildPost` takes a `kind`: `note` (the default), `image`, `video`, `link` and `file` take `content`, an `article` takes `title` and `body`, and a `collection` takes `name` and `items`. `buildFile` gives the path for media.
+`buildPost` takes a `kind`: `note` (the default), `image`, `video`, `link` and `file` take `content`, an `article` takes `title` and `body`, a `collection` takes `name` and `items`, and the 1.1 kinds take an `event`, `rsvp`, `availability` or `rating` envelope. `buildFile` gives the path for media.
+
+### Events, availability, ratings and places
+
+The 1.1 kinds are posts whose `content` is an envelope with JSCalendar member names (an event's `start` is a local date-time in its `timeZone`, its `duration` an ISO 8601 duration), an rsvp is a reply to the Pubky event it answers, a social post (an external event page takes ordinary posts: replies, tags, bookmarks, collections), a rating a reply to the `parent` it rates, whatever app wrote that thing, and an availability says when its author, or the resource it is `for`, can be booked: one per author per `for`, each available block with the units free in it (`capacity`). A place is a canonical OpenStreetMap object URL or a `geo:` pin as `geoUri` spells it; `isGeoUri`, `osmUrl` and `parseOsmUrl` read and write the two conventions.
+
+```js
+import { buildPost, buildUri, decodeContent, geoUri } from "pubky-social-specs";
+import { memoryHomeserver } from "pubky-social-specs/testing";
+const { friend, owner, session } = memoryHomeserver();
+
+const meetup = buildPost(owner, {
+  kind: "event",
+  title: "Lugano Bitcoin Evening",
+  start: "2026-10-14T18:30:00",
+  timeZone: "Europe/Zurich",
+  duration: "PT2H30M",
+  locations: [{ name: "Plan ₿ Hub", uri: "https://www.openstreetmap.org/way/481516234" }],
+  recurrenceRules: [{ frequency: "monthly", byDay: [{ day: "tu", nthOfPeriod: 2 }] }],
+});
+const going = buildPost(owner, { kind: "rsvp", parent: buildUri(friend, "post", "0035QZPT4QG00"), status: "accepted", guests: 1 });
+const stars = buildPost(owner, { kind: "rating", parent: geoUri(46.00547, 8.95186), rating: 9, text: "Great coffee" });
+for (const { path, body } of [meetup, going, stars]) await session.storage.putBytes(path, body);
+const envelope = decodeContent(meetup.object);
+if (envelope?.kind === "event") console.log(envelope.content.status, envelope.content.attendance.policy); // confirmed open
+```
+
+A calendar is a collection whose items are event URIs; there is no calendar kind. An app's own kinds (a route, a listing) live in its sub-spec, on the same envelope under `/pub/<namespace>/v1/posts/`, and use these kinds, tags, replies, bookmarks and collections rather than copies of them: [`docs/SUBSPECS.md`](https://github.com/pubky/pubky-social-specs/blob/main/docs/SUBSPECS.md). An app that needs more than the shared availability or rating (prices, minimum stays, slot lengths, sub-ratings) defines a richer kind of its own in its sub-spec. The rules of each kind, with every cap, are in the crate's [`docs/SPEC_V1.1.md`](https://github.com/pubky/pubky-social-specs/blob/main/docs/SPEC_V1.1.md).
 
 ## Reading and writing back
 
