@@ -86,9 +86,9 @@ console.log(buildFile(owner, { id, type: file.type }).url === media.url); // tru
 
 Hashing is plain JavaScript, far slower than a native hash, so give `hashMedia` anything over a few megabytes; `createMediaHasher()` is the same hash fed by hand, for a worker. A `Blob` that cannot stream, as jsdom's cannot, is read whole. With an `id` the package never sees the bytes, so check `file.size` against `limits.maxFileSizeBytes` yourself. A media id is 128 bits of BLAKE3, as in the crate.
 
-## Articles and collections
+## Articles, collections and the 1.1 envelopes
 
-The `content` of an article or a collection is itself JSON. Read and write it through the package, which spells it as the crate does.
+The `content` of an article, a collection or a 1.1 kind (`event`, `rsvp`, `availability`, `rating`) is itself JSON. Read and write it through the package, which spells it as the crate does.
 
 ```js
 import { buildPost, decodeContent, editPost, encodeContent } from "pubky-social-specs";
@@ -103,7 +103,7 @@ const edited = editPost(owner, article.url, { ...article.object, content });
 console.log(edited.editId > article.editId); // true
 ```
 
-`encodeContent` only spells the envelope; its rules run when the post reaches `editPost` or `encodeObject`. A post an indexer handed over can carry any content: `tryDecodeContent` returns the refusal instead of throwing it.
+`encodeContent` only spells the envelope; its rules run when the post reaches `editPost` or `encodeObject`. It tells the envelopes apart by their members (an event has a `start`, an article a `title`, a collection a `name`, an rsvp a `status`, a rating a `rating`, an availability a `horizonDays`), or takes the kind as a second argument. A post an indexer handed over can carry any content: `tryDecodeContent` returns the refusal instead of throwing it.
 
 ## Editing an object
 
