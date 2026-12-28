@@ -60,7 +60,7 @@ serde_json = { version = "1.0.145", features = ["float_roundtrip"] }
 # surface parses paths itself.
 url = "2.5.8"
 mime = "0.3"
-base32 = "0.5.1"
+base32 = "1.0.0"
 base64 = "0.22.1"
 blake3 = "1.8.6"
 utoipa = { version = "5.5.0", optional = true }
